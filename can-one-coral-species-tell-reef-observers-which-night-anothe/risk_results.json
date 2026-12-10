@@ -1,0 +1,122 @@
+{
+  "reconstructed_heldout_rows": 842,
+  "training_trials": 278,
+  "all": {
+    "trials": 188,
+    "positives": 34,
+    "visits": 52,
+    "local_rate_brier": 0.1452841511748712,
+    "local_rate_expected": 33.13416021852296,
+    "local_rate_bits": 0.6707000187990545,
+    "lunar_brier": 0.13985438072991288,
+    "lunar_expected": 32.28651430688122,
+    "lunar_bits": 0.6307198079881277,
+    "lunar_effort_brier": 0.1395487802809361,
+    "lunar_effort_expected": 33.22910938041327,
+    "lunar_effort_bits": 0.6262635467997661,
+    "lunar_effort_cues_brier": 0.13985000564106817,
+    "lunar_effort_cues_expected": 33.150346628851,
+    "lunar_effort_cues_bits": 0.6301518868770307,
+    "cue_minus_effort_brier": 0.0003012253601320791
+  },
+  "after_cue": {
+    "trials": 21,
+    "positives": 8,
+    "visits": 12,
+    "local_rate_brier": 0.2865559426097471,
+    "local_rate_expected": 2.640989155877988,
+    "local_rate_bits": 1.2146285705878335,
+    "lunar_brier": 0.2582830636486797,
+    "lunar_expected": 3.8070557794865016,
+    "lunar_bits": 1.0820055825329267,
+    "lunar_effort_brier": 0.2466704282063455,
+    "lunar_effort_expected": 4.094827520310761,
+    "lunar_effort_bits": 1.013941120453252,
+    "lunar_effort_cues_brier": 0.24936711238276604,
+    "lunar_effort_cues_expected": 4.016064768748492,
+    "lunar_effort_cues_bits": 1.048751022097335,
+    "cue_minus_effort_brier": 0.0026966841764205496
+  },
+  "uncertainty_after_cue": [
+    {
+      "unit": "visit",
+      "clusters": 12,
+      "low": -0.012472166739055488,
+      "high": 0.015713389746911756
+    },
+    {
+      "unit": "cycle",
+      "clusters": 9,
+      "low": -0.014004927644699433,
+      "high": 0.014395584706589764
+    },
+    {
+      "unit": "year",
+      "clusters": 4,
+      "low": -0.00942159360769493,
+      "high": 0.022902014592158928
+    }
+  ],
+  "by_reef_after_cue": {
+    "Dabaisha": {
+      "trials": 11,
+      "positives": 2,
+      "visits": 6,
+      "local_rate_brier": 0.16200951248513673,
+      "local_rate_expected": 0.7758620689655172,
+      "local_rate_bits": 0.7968962930800128,
+      "lunar_brier": 0.14080456773383918,
+      "lunar_expected": 1.042713758924341,
+      "lunar_bits": 0.6443957984636636,
+      "lunar_effort_brier": 0.13564500446739503,
+      "lunar_effort_expected": 1.2166919122520305,
+      "lunar_effort_bits": 0.6033655827442508,
+      "lunar_effort_cues_brier": 0.1316904320163764,
+      "lunar_effort_cues_expected": 1.2122039428874227,
+      "lunar_effort_cues_bits": 0.6164806915959553,
+      "cue_minus_effort_brier": -0.003954572451018629
+    },
+    "Gonggan": {
+      "trials": 10,
+      "positives": 6,
+      "visits": 6,
+      "local_rate_brier": 0.4235570157468185,
+      "local_rate_expected": 1.865127086912471,
+      "local_rate_bits": 1.6741340758464363,
+      "lunar_brier": 0.3875094091550043,
+      "lunar_expected": 2.764342020562161,
+      "lunar_bits": 1.5633763450091163,
+      "lunar_effort_brier": 0.368798394319191,
+      "lunar_effort_expected": 2.878135608058731,
+      "lunar_effort_bits": 1.4655742119331534,
+      "lunar_effort_cues_brier": 0.37881146078579464,
+      "lunar_effort_cues_expected": 2.803860825861069,
+      "lunar_effort_cues_bits": 1.524248385648853,
+      "cue_minus_effort_brier": 0.01001306646660366
+    }
+  },
+  "unlisted_positive_rows": [
+    {
+      "site": "Dabaisha",
+      "night": "2017-04-17",
+      "species": "Acropora hyacinthus"
+    }
+  ],
+  "manifest": {
+    "taiwan.xlsx": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00338-023-02349-9/MediaObjects/338_2023_2349_MOESM2_ESM.xlsx",
+      "sha256": "a45e678ce0177c5e2a865ca08252eed11f49067ba8bef743bdd1099f885693a4",
+      "bytes": 25898
+    },
+    "taiwan.docx": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00338-023-02349-9/MediaObjects/338_2023_2349_MOESM1_ESM.docx",
+      "sha256": "7ecaa188b03a88c0c3f620275aa12b8acdad078ca0f81ada29ebe0507ae10d2f",
+      "bytes": 31694
+    },
+    "results__survey_risk__nightly_predictions.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/survey_risk/nightly_predictions.csv",
+      "sha256": "370ae76d118572ab101836a6bd13ecdae762a1a73de15bf8350fb90cbcc8582f",
+      "bytes": 165585
+    }
+  }
+}

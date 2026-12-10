@@ -1,0 +1,360 @@
+{
+  "upstream_commit": "1cae81ae6ad7403598b97854f9cd2b10fd19fc47",
+  "csd": {
+    "paired": 104,
+    "issues": 260,
+    "eligible": 189,
+    "target_only_mae": 0.6442307692307693,
+    "target_only_wins_ties_losses": [
+      0,
+      104,
+      0
+    ],
+    "calendar_mae": 0.6346153846153846,
+    "calendar_wins_ties_losses": [
+      1,
+      103,
+      0
+    ],
+    "cue_mae": 0.6153846153846154,
+    "cue_wins_ties_losses": [
+      3,
+      101,
+      0
+    ],
+    "community_shift_mae": 0.6153846153846154,
+    "community_shift_wins_ties_losses": [
+      11,
+      85,
+      8
+    ]
+  },
+  "matched_width_80": {
+    "target_only": 2.2458333333333336,
+    "cue": 2.1790697674418604,
+    "community_shift": 2.1513313609467457
+  },
+  "source_audit": {
+    "source_records": 6178,
+    "in_situ": 3569,
+    "retained_source_observations": 2463,
+    "distinct_species_nights": 2025,
+    "cycles": 242,
+    "subsites": 81
+  },
+  "independent_replay": {
+    "policy_cycles": 475,
+    "training_fits": 38,
+    "issued": 260,
+    "independently_rebuilt_date_fields": 3900
+  },
+  "csd_bounds": [
+    {
+      "rule": "point",
+      "issues": 260,
+      "identical": 254,
+      "min_extra_hits": -3,
+      "max_extra_hits": 6
+    },
+    {
+      "rule": "interval",
+      "issues": 260,
+      "identical": 252,
+      "min_extra_hits": -1,
+      "max_extra_hits": 1
+    }
+  ],
+  "watches": [
+    {
+      "method": "target_only",
+      "window": "raw",
+      "paired_hits": 103,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 188
+    },
+    {
+      "method": "target_only",
+      "window": "calibrated",
+      "paired_hits": 97,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 167
+    },
+    {
+      "method": "calendar",
+      "window": "raw",
+      "paired_hits": 103,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 188
+    },
+    {
+      "method": "calendar",
+      "window": "calibrated",
+      "paired_hits": 97,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 168
+    },
+    {
+      "method": "cue",
+      "window": "raw",
+      "paired_hits": 103,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 187
+    },
+    {
+      "method": "cue",
+      "window": "calibrated",
+      "paired_hits": 98,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 165
+    },
+    {
+      "method": "next",
+      "window": "1",
+      "paired_hits": 54,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 50
+    },
+    {
+      "method": "next",
+      "window": "2",
+      "paired_hits": 82,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 92
+    },
+    {
+      "method": "next",
+      "window": "3",
+      "paired_hits": 97,
+      "paired": 104,
+      "issues": 260,
+      "distinct_planned_reef_nights": 130
+    }
+  ],
+  "taiwan": {
+    "paired": 5,
+    "issues": 18,
+    "eligible": 35,
+    "target_only_mae": 0.6,
+    "target_only_wins_ties_losses": [
+      0,
+      5,
+      0
+    ],
+    "calendar_mae": 0.6,
+    "calendar_wins_ties_losses": [
+      0,
+      5,
+      0
+    ],
+    "cue_mae": 0.6,
+    "cue_wins_ties_losses": [
+      0,
+      5,
+      0
+    ],
+    "community_shift_mae": 1,
+    "community_shift_wins_ties_losses": [
+      0,
+      3,
+      2
+    ]
+  },
+  "taiwan_source_audit": {
+    "positive_species_dates": 47,
+    "listed_reef_visits": 53,
+    "independent_replay": {
+      "policy_cycles": 60,
+      "training_fits": 2,
+      "issued": 18,
+      "independently_rebuilt_date_fields": 270
+    }
+  },
+  "taiwan_bounds": [
+    {
+      "rule": "point",
+      "issues": 18,
+      "identical": 17,
+      "min_extra_hits": -1,
+      "max_extra_hits": 1
+    },
+    {
+      "rule": "interval",
+      "issues": 18,
+      "identical": 17,
+      "min_extra_hits": 0,
+      "max_extra_hits": 0
+    }
+  ],
+  "landaa": {
+    "paired": 1,
+    "issues": 15,
+    "eligible": 13,
+    "target_only_mae": 0,
+    "target_only_wins_ties_losses": [
+      0,
+      1,
+      0
+    ],
+    "calendar_mae": 0,
+    "calendar_wins_ties_losses": [
+      0,
+      1,
+      0
+    ],
+    "cue_mae": 0,
+    "cue_wins_ties_losses": [
+      0,
+      1,
+      0
+    ],
+    "community_shift_mae": 0,
+    "community_shift_wins_ties_losses": [
+      0,
+      1,
+      0
+    ]
+  },
+  "landaa_source_audit": {
+    "independent_replay": {
+      "policy_cycles": 40,
+      "training_fits": 1,
+      "issued": 15,
+      "independently_rebuilt_date_fields": 225
+    },
+    "source_species_nights": 96,
+    "cycles": 13
+  },
+  "uncertainty": [
+    {
+      "model": "cue",
+      "cluster": "site",
+      "clusters": 5,
+      "nonzero_clusters": 3,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.11085714285714286,
+      "bootstrap_low": -0.15384615384615385,
+      "bootstrap_high": -0.011904761904761904,
+      "cluster_signflip_p": 0.25
+    },
+    {
+      "model": "cue",
+      "cluster": "site_season",
+      "clusters": 18,
+      "nonzero_clusters": 3,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.06565656565656566,
+      "bootstrap_low": -0.06521739130434782,
+      "bootstrap_high": 0.0,
+      "cluster_signflip_p": 0.25
+    },
+    {
+      "model": "cue",
+      "cluster": "issue_visit",
+      "clusters": 24,
+      "nonzero_clusters": 3,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.050662878787878785,
+      "bootstrap_low": -0.06521739130434782,
+      "bootstrap_high": 0.0,
+      "cluster_signflip_p": 0.25
+    },
+    {
+      "model": "community_shift",
+      "cluster": "site",
+      "clusters": 5,
+      "nonzero_clusters": 2,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.018857142857142857,
+      "bootstrap_low": -0.07317073170731707,
+      "bootstrap_high": 0.0,
+      "cluster_signflip_p": 0.5
+    },
+    {
+      "model": "community_shift",
+      "cluster": "site_season",
+      "clusters": 18,
+      "nonzero_clusters": 6,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.004461279461279459,
+      "bootstrap_low": -0.10576923076923077,
+      "bootstrap_high": 0.045454545454545456,
+      "cluster_signflip_p": 0.65625
+    },
+    {
+      "model": "community_shift",
+      "cluster": "issue_visit",
+      "clusters": 24,
+      "nonzero_clusters": 7,
+      "pooled_delta": -0.028846153846153848,
+      "equal_cluster_delta": -0.06347853535353536,
+      "bootstrap_low": -0.14285714285714285,
+      "bootstrap_high": 0.07272727272727272,
+      "cluster_signflip_p": 0.71875
+    }
+  ],
+  "input_manifest": {
+    "results__community__csd__forecasts.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/community/csd/forecasts.csv",
+      "sha256": "d77945b3be0cbd5939a46f2ea434ecddc5339d0f3e244e5d76cb245192ddbc26",
+      "bytes": 163161
+    },
+    "CSD_Tables.xlsx": {
+      "url": "https://ndownloader.figshare.com/files/25048202",
+      "sha256": "a771879c77c7d360d891c77bb752b130165afac6c10cbba7d73c4d029147b5c0",
+      "bytes": 2959628
+    },
+    "results__csd__recorded_nights.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/csd/recorded_nights.csv",
+      "sha256": "fa9f4c9d1c5fbb31e4ae15a48fd2894b82de1e847d744ad132fd222d0138e05d",
+      "bytes": 185718
+    },
+    "results__watches__issued_windows.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/watches/issued_windows.csv",
+      "sha256": "3c1f7b2d341e2a4eae1e38bc14fc41f53bec0c50e13750b96a8b23afeb304b68",
+      "bytes": 447701
+    },
+    "results__watches__workload.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/watches/workload.csv",
+      "sha256": "6c87a76829ce7a63e1466f3b0a2255a3a914c69ea7116be83c465931d00fd6b5",
+      "bytes": 1087
+    },
+    "results__community__taiwan__forecasts.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/community/taiwan/forecasts.csv",
+      "sha256": "cb0557fe92d0ef8f35ca19567490f09d3e774d5b343399212769d69849476917",
+      "bytes": 15251
+    },
+    "taiwan.xlsx": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00338-023-02349-9/MediaObjects/338_2023_2349_MOESM2_ESM.xlsx",
+      "sha256": "a45e678ce0177c5e2a865ca08252eed11f49067ba8bef743bdd1099f885693a4",
+      "bytes": 25898
+    },
+    "taiwan.docx": {
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs00338-023-02349-9/MediaObjects/338_2023_2349_MOESM1_ESM.docx",
+      "sha256": "7ecaa188b03a88c0c3f620275aa12b8acdad078ca0f81ada29ebe0507ae10d2f",
+      "bytes": 31694
+    },
+    "results__community__landaa__forecasts.csv": {
+      "url": "https://raw.githubusercontent.com/byrohan/wonder/1cae81ae6ad7403598b97854f9cd2b10fd19fc47/can-one-coral-species-tell-reef-observers-which-night-anothe/results/community/landaa/forecasts.csv",
+      "sha256": "966bfd100d7af2603f2a72279e9ab6defa4118da142d1d3101337e4f3ccf5a92",
+      "bytes": 11307
+    },
+    "monfared.csv": {
+      "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC10621594.1/peerj-11-16315-s001.csv",
+      "sha256": "7146fc32036e2f2de1a76354d49bdb2f14819f360417550d399a0502428bbd20",
+      "bytes": 232503
+    },
+    "errington.xlsx": {
+      "url": "https://ndownloader.figshare.com/files/58241500",
+      "sha256": "895934b77fabf20bc08b7e27a5bfdbd42535868be496e5e4efd61c96ebe1b6d0",
+      "bytes": 73508
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "csd": {
+    "study": "csd",
+    "issues": 260,
+    "paired": 104,
+    "fits": 258,
+    "selected_parameters": {
+      "bw=1.0,a=0.0,b=0.0": 99,
+      "bw=0.5,a=1.0,b=1.0": 2,
+      "bw=0.5,a=0.0,b=0.0": 3
+    },
+    "selection": {
+      "insufficient_history": 99,
+      "historical_year_cv": 5
+    },
+    "original": {
+      "mae": 0.6442307692307693,
+      "bits": 1.7346323818091933,
+      "wins": 3,
+      "ties": 100,
+      "losses": 1
+    },
+    "tuned_calendar": {
+      "mae": 0.6634615384615384,
+      "bits": 1.7313433782348764,
+      "wins": 0,
+      "ties": 104,
+      "losses": 0
+    },
+    "tuned_cue": {
+      "mae": 0.6538461538461539,
+      "bits": 1.724647425979515,
+      "wins": 1,
+      "ties": 103,
+      "losses": 0
+    }
+  },
+  "taiwan": {
+    "study": "taiwan",
+    "issues": 18,
+    "paired": 5,
+    "fits": 7,
+    "selected_parameters": {
+      "bw=1.0,a=0.0,b=0.0": 5
+    },
+    "selection": {
+      "insufficient_history": 5
+    },
+    "original": {
+      "mae": 0.6,
+      "bits": 1.5012519488228284,
+      "wins": 0,
+      "ties": 5,
+      "losses": 0
+    },
+    "tuned_calendar": {
+      "mae": 0.6,
+      "bits": 1.5012519488228284,
+      "wins": 0,
+      "ties": 5,
+      "losses": 0
+    },
+    "tuned_cue": {
+      "mae": 0.6,
+      "bits": 1.5012519488228284,
+      "wins": 0,
+      "ties": 5,
+      "losses": 0
+    }
+  }
+}
