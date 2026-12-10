@@ -20,6 +20,7 @@ python -m venv .venv
 # Linux/macOS: .venv/bin/python; Windows: .venv/Scripts/python.exe
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python audit.py
+.venv/bin/python strict_audit.py
 .venv/bin/python risk_audit.py
 .venv/bin/python tuned_model.py
 .venv/bin/python -m unittest -v test_audit
@@ -47,12 +48,20 @@ Taiwan XLSX and DOCX and both independent Maldives datasets.
 
 The raw CSD filter independently recovered 2,463 retained observations, 2,025
 distinct species-nights, 242 cycles, and 81 subsites, exactly matching the released
-species-night set. The replay verifies every *released* eligible policy-cycle and
-issued prediction. It does not independently prove that an eligible policy-cycle
-was never omitted from the upstream ledger. No field monitoring schedule can be
-recovered where the source does not contain one.
+species-night set. The replay independently reconstructs the entire eligible
+policy-cycle denominator, checks exact set equality with every released ledger,
+and verifies all issued predictions and non-issue statuses. No field monitoring
+schedule can be recovered where the source does not contain one.
 
 Primary checks posted to Wonder:
+
+- **R1/R2/R3:** `strict_audit.py` independently reconstructs the full original
+  strict pair roster, all 298 CSD policy-cycle rows and 696 date fields. Calendar
+  MAE 0.67647 versus fixed-lag 1.17647; 3 wins/17 ties/14 losses; matched 80%
+  widths 2.16502 versus 2.77219. The strict Maldives roster has one eligible
+  target, two unverifiable alerts, and no advance scored target. On the original
+  115 CSD target firsts, the broad cue roster warns 73, with 83 having any possible
+  earlier species in the same reef cycle.
 
 - **R6:** Recomputed every historical calibration sample/radius, all issued window
   dates and workload counts. The next-two-night plan covers 82/104 firsts over 92

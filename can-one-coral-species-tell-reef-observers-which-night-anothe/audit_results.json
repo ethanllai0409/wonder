@@ -44,7 +44,8 @@
   },
   "independent_replay": {
     "policy_cycles": 475,
-    "training_fits": 38,
+    "eligible_denominator_verified": true,
+    "training_fits": 187,
     "issued": 260,
     "independently_rebuilt_date_fields": 3900
   },
@@ -172,6 +173,7 @@
     "listed_reef_visits": 53,
     "independent_replay": {
       "policy_cycles": 60,
+      "eligible_denominator_verified": true,
       "training_fits": 2,
       "issued": 18,
       "independently_rebuilt_date_fields": 270
@@ -225,6 +227,7 @@
   "landaa_source_audit": {
     "independent_replay": {
       "policy_cycles": 40,
+      "eligible_denominator_verified": true,
       "training_fits": 1,
       "issued": 15,
       "independently_rebuilt_date_fields": 225

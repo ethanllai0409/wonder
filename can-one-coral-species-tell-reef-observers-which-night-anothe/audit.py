@@ -182,8 +182,25 @@ def rebuild(row,past,first):
     result['community_shift']=dates_from_pdf(density([p+s for p,s in zip(phases,shifts)],cw),moon,issue)
     return result
 
-def verify_csd(firsts, sites, rows, freeze_by=None):
+def verify_csd(firsts, sites, rows, freeze_by=None, first_test=None, targets=None):
     cache={}; forecast_fields=0; issue_rows=0
+    # Reconstruct the entire eligible denominator, including cycles with no issue.
+    expected=set()
+    for (s,moon),current in sorted(firsts.items()):
+        year=season(moon,sites[int(s)])
+        if first_test and year<first_test:continue
+        freeze=date(year,7 if sites[int(s)]['Latitude']<0 else 1,1)-15*D
+        if freeze_by:freeze=min(freeze,freeze_by)
+        key=s,freeze
+        if key not in cache:
+            past=training(firsts,sites,s,freeze)
+            cache[key]=past,historical_cues(past)
+        eligible={t for t,c in cache[key][1]}
+        for t in eligible:
+            if targets is None or t in targets:expected.add((s,str(moon),t))
+    actual={(r['site_id'],r['moon'],r['target']) for r in rows}
+    assert len(actual)==len(rows), 'Duplicate policy-cycle rows'
+    assert actual==expected, f'Eligible policy-cycle denominator mismatch: missing {len(expected-actual)}, extra {len(actual-expected)}'
     for row in rows:
         s,moon=row['site_id'],day(row['moon'])
         loc=sites[int(s)]
@@ -206,16 +223,21 @@ def verify_csd(firsts, sites, rows, freeze_by=None):
                   and (target not in current or current[c]<current[target])]
         if not possible:
             assert not row['issue']
+            cue_dates=[current[c] for c in roster if c in current]
+            true=current.get(target)
+            status=('neither_recorded' if not cue_dates else 'horizon_closed') if not true else 'cue_unrecorded' if not cue_dates else 'same_night' if min(cue_dates)==true else 'target_before_cue'
+            assert row['status']==status
             continue
         issue,_,cue=min(possible)
         assert day(row['issue'])==issue and row['cue']==cue
+        assert row['status']==('advance' if target in current else 'issued_target_unrecorded')
         issue_rows+=1
         predicted=rebuild(row,past,current)
         for method,fields in predicted.items():
             for field,d in fields.items():
                 assert day(row[method+'_'+field])==d,(s,moon,target,method,field)
                 forecast_fields+=1
-    return dict(policy_cycles=len(rows),training_fits=len(cache),issued=issue_rows,independently_rebuilt_date_fields=forecast_fields)
+    return dict(policy_cycles=len(rows),eligible_denominator_verified=True,training_fits=len(cache),issued=issue_rows,independently_rebuilt_date_fields=forecast_fields)
 
 def taiwan_source(csd_firsts,sites,rows):
     import openpyxl,ephem
@@ -262,10 +284,11 @@ def taiwan_source(csd_firsts,sites,rows):
     firsts={k:v.copy() for k,v in csd_firsts.items() if k[0] in ids.values()}
     for k in visits:firsts.setdefault(k,{})
     for (s,m,sp),ds in releases.items():firsts.setdefault((s,m),{})[sp]=min(ds)
-    replay=verify_csd(firsts,sites,rows,freeze_by=date(2016,12,17))
+    focal={'Acropora gemmifera','Acropora hyacinthus','Dipsastraea speciosa','Favites pentagona'}
+    replay=verify_csd(firsts,sites,rows,freeze_by=date(2016,12,17),first_test=2017,targets=focal)
     return releases,visits,dict(positive_species_dates=n,listed_reef_visits=sum(map(len,visits.values())),independent_replay=replay)
 
-def landaa_source(rows):
+def landaa_source(rows, return_data=False):
     import ephem,openpyxl
     old=fetch('https://pmc-oa-opendata.s3.amazonaws.com/PMC10621594.1/peerj-11-16315-s001.csv','monfared.csv',
         '7146fc32036e2f2de1a76354d49bdb2f14819f360417550d399a0502428bbd20')
@@ -293,8 +316,9 @@ def landaa_source(rows):
         cycles['1',moon]['Acropora '+sp].add(night)
     firsts={k:{s:min(ds) for s,ds in taxa.items()} for k,taxa in cycles.items()}
     sites={1:{'Latitude':5.2862}}
-    replay=verify_csd(firsts,sites,rows,freeze_by=date(2023,12,17))
-    return dict(independent_replay=replay,source_species_nights=sum(len(ds) for taxa in cycles.values() for ds in taxa.values()),cycles=len(cycles))
+    replay=verify_csd(firsts,sites,rows,freeze_by=date(2023,12,17),first_test=2024)
+    result=dict(independent_replay=replay,source_species_nights=sum(len(ds) for taxa in cycles.values() for ds in taxa.values()),cycles=len(cycles))
+    return (result,firsts,sites) if return_data else result
 
 def error(row,method):
     return abs((day(row[method+'_night'])-day(row['target_first'])).days)

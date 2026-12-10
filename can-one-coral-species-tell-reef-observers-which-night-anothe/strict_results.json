@@ -1,0 +1,31 @@
+{
+  "csd": {
+    "policy_cycles": 298,
+    "eligible_targets": 115,
+    "issues": 116,
+    "paired": 34,
+    "date_fields_verified": 696,
+    "eligible_denominator_verified": true,
+    "calendar_mae": 0.6764705882352942,
+    "cue_mae": 1.1764705882352942,
+    "delta": 0.5,
+    "wins": 3,
+    "ties": 17,
+    "losses": 14,
+    "calendar_width80": 2.165015479876161,
+    "cue_width80": 2.772192513368984
+  },
+  "maldives": {
+    "policy_cycles": 5,
+    "eligible_targets": 1,
+    "issues": 2,
+    "paired": 0,
+    "date_fields_verified": 12,
+    "eligible_denominator_verified": true
+  },
+  "same_roster_reach": {
+    "eligible": 115,
+    "broad_advance": 73,
+    "any_earlier_species": 83
+  }
+}
