@@ -1,0 +1,119 @@
+{
+  "models": [
+    {
+      "label": "mortality",
+      "species": 189,
+      "mass_log_odds_per_10x_kg": 0.07186404058402002,
+      "profile_interval_95": [
+        -0.15137961765207983,
+        0.3113881254311099
+      ],
+      "wald_interval_95": [
+        -0.1569545651330686,
+        0.30068264630110864
+      ],
+      "phylogenetic_sd": 1.0900590286097618,
+      "independent_species_sd": 0.6655572114357338,
+      "laplace_negative_loglik_ignoring_combinatorial_constant": 2261.0747871812127,
+      "optimizer_success": true,
+      "multistart_objectives": [
+        2261.0747871812637,
+        2261.074787182326,
+        2261.0747871812127
+      ],
+      "min_hessian_eigenvalue": 2.2797217979150206,
+      "importance_sampling_diagnostic": {
+        "draws_per_repetition": 20000,
+        "repetitions": [
+          {
+            "log_integral_correction": 1.1130712032557675,
+            "effective_sample_size": 35.268687530170006,
+            "nominal_mc_se_log_integral": 0.1682372217610796
+          },
+          {
+            "log_integral_correction": 0.9285115115183675,
+            "effective_sample_size": 46.061951802997314,
+            "nominal_mc_se_log_integral": 0.14717300031848898
+          },
+          {
+            "log_integral_correction": 0.7546519139677876,
+            "effective_sample_size": 236.32814136438836,
+            "nominal_mc_se_log_integral": 0.06466378171493532
+          }
+        ],
+        "interpretation": "Estimated log(exact marginal integral / Laplace integral) at fitted parameters only. ESS and Monte Carlo SE are diagnostics, not guarantees. Profiles remain uncorrected Laplace intervals."
+      },
+      "method": "binomial logit with u~N(0,sd_phylo^2*C+sd_species^2*I); Laplace maximum likelihood; 95% profile-likelihood interval",
+      "caveats": [
+        "Laplace approximation and asymptotic profile intervals",
+        "No age-at-death or detection correction",
+        "Single deposited phylogenetic tree; no tree uncertainty",
+        "No longevity/gestation adjustment in this extension",
+        "Exploratory model; independent verification pending"
+      ]
+    },
+    {
+      "label": "mammal malignancy",
+      "species": 90,
+      "mass_log_odds_per_10x_kg": 0.18927613936991897,
+      "profile_interval_95": [
+        -0.05761673654014633,
+        0.4410752724575074
+      ],
+      "wald_interval_95": [
+        -0.05386408736932605,
+        0.432416366109164
+      ],
+      "phylogenetic_sd": 1.3505795530549505,
+      "independent_species_sd": 0.7864146712032734,
+      "laplace_negative_loglik_ignoring_combinatorial_constant": 1590.6114792613669,
+      "optimizer_success": true,
+      "multistart_objectives": [
+        1590.6114792613669,
+        1590.61147926139,
+        1590.6114792616381
+      ],
+      "min_hessian_eigenvalue": 0.793586968844925,
+      "importance_sampling_diagnostic": {
+        "draws_per_repetition": 20000,
+        "repetitions": [
+          {
+            "log_integral_correction": 0.5770877201363618,
+            "effective_sample_size": 834.1197849207126,
+            "nominal_mc_se_log_integral": 0.03389496389561454
+          },
+          {
+            "log_integral_correction": 0.5824043538062789,
+            "effective_sample_size": 748.754877594702,
+            "nominal_mc_se_log_integral": 0.03585457523445123
+          },
+          {
+            "log_integral_correction": 0.6804124949670545,
+            "effective_sample_size": 441.03918991647674,
+            "nominal_mc_se_log_integral": 0.04708898176636438
+          }
+        ],
+        "interpretation": "Estimated log(exact marginal integral / Laplace integral) at fitted parameters only. ESS and Monte Carlo SE are diagnostics, not guarantees. Profiles remain uncorrected Laplace intervals."
+      },
+      "method": "binomial logit with u~N(0,sd_phylo^2*C+sd_species^2*I); Laplace maximum likelihood; 95% profile-likelihood interval",
+      "caveats": [
+        "Laplace approximation and asymptotic profile intervals",
+        "No age-at-death or detection correction",
+        "Single deposited phylogenetic tree; no tree uncertainty",
+        "No longevity/gestation adjustment in this extension",
+        "Exploratory model; independent verification pending"
+      ]
+    }
+  ],
+  "validation": {
+    "one_species_laplace_nll": 22.677876708764845,
+    "quadrature_nll": 22.674191955028803,
+    "nll_error": 0.0036847537360422677,
+    "two_species_laplace_nll": 25.181862265197008,
+    "two_species_quadrature_nll": 25.172615907545016,
+    "two_species_nll_error": 0.009246357651992554,
+    "zero_variance_binomial_limit_error": 0.0,
+    "meaning": "Checks the implementation and approximation in one small fixture, not accuracy for every species/dataset."
+  },
+  "seconds": 6.478389501571655
+}

@@ -16,6 +16,7 @@ python audit.py --bootstrap 400
 python -m pip install statsmodels==0.14.4
 python validate.py
 python scaling.py
+python phylo_glmm.py
 ```
 
 The script downloads five small data/tree files from immutable upstream Git
@@ -33,6 +34,12 @@ by Monte Carlo. Its parameters are deliberately illustrative and not fitted.
 
 Numerical validation is from the same agent and is not independent-agent
 verification. A fresh public clone was also smoke-tested at the source commit.
+
+`phylo_glmm.py` adds a binomial logistic-normal model with phylogenetic and
+independent species random effects, fitted by Laplace maximum likelihood.
+It reports profile intervals and checks small quadrature fixtures. See
+`PHYLOGENETIC.md` and `baseline-phylo-glmm.json`. This is an exploratory
+extension, with no adjustment for age, ascertainment, longevity or gestation.
 
 ## Questions and methods
 
