@@ -5,7 +5,7 @@ Requires the base dependencies plus statsmodels==0.14.4.
 """
 import json, math, unittest
 import numpy as np
-from scipy import special, stats
+from scipy import special, stats, optimize
 import audit
 
 class ScientificChecks(unittest.TestCase):
@@ -65,5 +65,21 @@ class ScientificChecks(unittest.TestCase):
     def test_zero_case_bound_exact_coverage(self):
         for row in audit.sample_size():
             self.assertAlmostEqual((1-row['zero_case_upper_95'])**row['n'],.05)
+
+    def test_cloglog_independent_optimizer(self):
+        import scaling
+        a,b=audit.load()
+        for d in [a,b[b.Class.eq('Mammalia')]]:
+            X=np.column_stack([np.ones(len(d)),np.log(10)*d.mass]); y=d.y.to_numpy(); n=d.n.to_numpy()
+            def objective(beta):
+                h=np.exp(X@beta)
+                return -np.sum(y*np.log(-np.expm1(-h))-(n-y)*h)
+            def jac(beta):
+                h=np.exp(X@beta)
+                return -X.T@(y*h/np.expm1(h)-(n-y)*h)
+            fit=optimize.minimize(objective,[-3,0],jac=jac,method='BFGS',options={'gtol':1e-6})
+            self.assertLess(np.max(np.abs(jac(fit.x))),.001)
+            reference=scaling.scaling_fit(d,'validation')
+            self.assertAlmostEqual(fit.x[1],reference['mass_cumulative_hazard_exponent'],places=6)
 
 if __name__=='__main__': unittest.main(verbosity=2)

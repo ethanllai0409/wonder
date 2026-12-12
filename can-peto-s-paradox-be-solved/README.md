@@ -15,6 +15,7 @@ python -m pip install numpy==2.2.6 pandas==2.2.3 scipy==1.15.3 matplotlib==3.10.
 python audit.py --bootstrap 400
 python -m pip install statsmodels==0.14.4
 python validate.py
+python scaling.py
 ```
 
 The script downloads five small data/tree files from immutable upstream Git
@@ -22,6 +23,16 @@ commits. It writes their URL, SHA-256 digest and size into `results/audit.json`.
 It never runs downloaded code. Read `results/REPORT.md` for model estimates,
 `results/endpoints.svg` for plots, and `results/overlap.csv` for matched species.
 `--bootstrap 0` skips beta-binomial confidence intervals for a quick smoke run.
+
+The committed `REPORT.md`, `SCALING.md`, `baseline-audit.json`,
+`baseline-scaling.json`, and `endpoints.svg` are snapshots of the local run.
+The baseline uses 400 bootstrap resamples with seed 20261211. The companion
+`scaling.py` tests mass-proportional cumulative hazard against a flat hazard
+using a complementary-log-log link, and checks a competing-risk counterexample
+by Monte Carlo. Its parameters are deliberately illustrative and not fitted.
+
+Numerical validation is from the same agent and is not independent-agent
+verification. A fresh public clone was also smoke-tested at the source commit.
 
 ## Questions and methods
 
@@ -60,6 +71,15 @@ It never runs downloaded code. Read `results/REPORT.md` for model estimates,
 - Dujon et al. (2025), *Towards a more robust comparative oncology*,
   https://doi.org/10.1098/rsos.250840
   https://github.com/adujon/PetoVertebrates
+- Cagan et al. (2022), *Somatic mutation rates scale with lifespan across mammals*,
+  https://doi.org/10.1038/s41586-022-04618-z
+- Firsanov et al. (2025), *Evidence for improved DNA repair in the long-lived bowhead whale*,
+  https://doi.org/10.1038/s41586-025-09694-5
+
+The last two papers provide mechanistic context, not data used in our fits.
+Inverse-lifespan mutation scaling is established in the surveyed intestinal
+crypts. Bowhead experiments support enhanced DNA repair and a role for CIRBP.
+Neither observation establishes one universal mechanism across all animals.
 
 Raw data are downloaded, not redistributed. Their original terms apply.
 Code written in this folder is available under the MIT license below.

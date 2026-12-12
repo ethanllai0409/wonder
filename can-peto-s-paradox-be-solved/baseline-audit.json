@@ -1,0 +1,558 @@
+{
+  "purpose": "Exploratory sensitivity audit; no claim of solving cancer or reproducing published phylogenetic MCMC",
+  "seed": 20261211,
+  "bootstrap": 400,
+  "sources": [
+    {
+      "name": "mortality.csv",
+      "url": "https://raw.githubusercontent.com/OrsolyaVincze/VinczeEtal2021Nature/d2f8e2dff8e64393ce3512f8b8490507fa9ae803/data.csv",
+      "bytes": 26030,
+      "sha256": "9182da9f92daa1c038d451b3caff1ef4bc2de209350814a69d59059be225d308"
+    },
+    {
+      "name": "mortality.tre",
+      "url": "https://raw.githubusercontent.com/OrsolyaVincze/VinczeEtal2021Nature/d2f8e2dff8e64393ce3512f8b8490507fa9ae803/consensus_phylogeny.tre",
+      "bytes": 110202,
+      "sha256": "bb15e4e61f9b1d6fe929a7dee299d12c4c1aa910e5b27c56d110e4224559ef07"
+    },
+    {
+      "name": "prevalence.csv",
+      "url": "https://raw.githubusercontent.com/george-butler/terrestrial_vertebrate_cancer/ded6aacb9137a210b8f31984b81a11cc9a3649c2/data/species_data.csv",
+      "bytes": 29896,
+      "sha256": "957bfff8b5cc86f9d505f405b84277d92a1cf68a5fda3442711a0ffbf257ce3d"
+    },
+    {
+      "name": "prevalence.nex",
+      "url": "https://raw.githubusercontent.com/george-butler/terrestrial_vertebrate_cancer/ded6aacb9137a210b8f31984b81a11cc9a3649c2/data/terrestrial_vertebrate_tree.nexus.trees",
+      "bytes": 14124,
+      "sha256": "970a3b6a3a1dbe7f79331f8778b20e5efef2f84a5e284e01d72651b2405b2718"
+    },
+    {
+      "name": "compton.csv",
+      "url": "https://raw.githubusercontent.com/adujon/PetoVertebrates/0d16a63ebbe7a8529d534c8bb231c5cff9abb319/Rawdata/Compton%20et%20al%20Vertebrates.csv",
+      "bytes": 82599,
+      "sha256": "d5a7258ccd12ab54f08ef7643a2c3ffe2f3f59d2b936d5bf05467855fc330d19"
+    }
+  ],
+  "models": [
+    {
+      "label": "mortality equal species",
+      "model": "unweighted species OLS HC3",
+      "species": 191,
+      "prevalence_change_per_10x_kg": -0.010908673404178533,
+      "interval_95": [
+        -0.021884420469509974,
+        6.707366115290929e-05
+      ]
+    },
+    {
+      "label": "mortality binomial",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 191,
+      "animals": 11840,
+      "cases": 616,
+      "mass_log_odds_per_10x_kg": -0.14397914861112504,
+      "interval_95": [
+        -0.3129285028550448,
+        0.02497020563279473
+      ],
+      "odds_ratio_per_10x": 0.8659058032095986,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 4.0411735498420525,
+      "max_abs_gradient": 1.1622350295503736e-06
+    },
+    {
+      "label": "mortality + longevity",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 191,
+      "animals": 11840,
+      "cases": 616,
+      "mass_log_odds_per_10x_kg": -0.19289165825464405,
+      "interval_95": [
+        -0.3527315009335547,
+        -0.03305181557573339
+      ],
+      "odds_ratio_per_10x": 0.8245713047942331,
+      "covariates": [
+        "mass",
+        "life"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 4.274158985371918,
+      "max_abs_gradient": 1.39443621094415e-08
+    },
+    {
+      "label": "mortality + order",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 191,
+      "animals": 11840,
+      "cases": 616,
+      "mass_log_odds_per_10x_kg": 0.1775647562825751,
+      "interval_95": [
+        0.025286531957514014,
+        0.32984298060763617
+      ],
+      "odds_ratio_per_10x": 1.1943053941760138,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": true,
+      "class_fixed_effects": false,
+      "dispersion": 2.67112677884897,
+      "max_abs_gradient": 6.341871827686418e-08
+    },
+    {
+      "label": "mortality n>=50",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 71,
+      "animals": 8056,
+      "cases": 367,
+      "mass_log_odds_per_10x_kg": -0.06466494392333556,
+      "interval_95": [
+        -0.307505567266379,
+        0.17817567941970786
+      ],
+      "odds_ratio_per_10x": 0.9373814861299306,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 4.945180334873015,
+      "max_abs_gradient": 5.574900541205352e-10
+    },
+    {
+      "label": "mortality beta-binomial",
+      "model": "beta-binomial logit with species percentile bootstrap",
+      "species": 191,
+      "animals": 11840,
+      "cases": 616,
+      "mass_log_odds_per_10x_kg": -0.14592027698926519,
+      "interval_95": [
+        -0.27546331932594253,
+        -0.025861947206896996
+      ],
+      "odds_ratio_per_10x": 0.8642265991847521,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 4.0411735498420525,
+      "max_abs_gradient": 1.1622350295503736e-06,
+      "concentration": 18.205364211873366,
+      "bootstrap_success": 399,
+      "bootstrap_failed": 1
+    },
+    {
+      "label": "mammal malignancy equal species",
+      "model": "unweighted species OLS HC3",
+      "species": 90,
+      "prevalence_change_per_10x_kg": 0.007997924640330278,
+      "interval_95": [
+        -0.006614670471145591,
+        0.022610519751806148
+      ]
+    },
+    {
+      "label": "mammal malignancy binomial",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 90,
+      "animals": 5110,
+      "cases": 547,
+      "mass_log_odds_per_10x_kg": 0.09507657070024829,
+      "interval_95": [
+        -0.0666478307578791,
+        0.25680097215837566
+      ],
+      "odds_ratio_per_10x": 1.0997430599984461,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 6.113627786944766,
+      "max_abs_gradient": 2.6343629500047427e-08
+    },
+    {
+      "label": "mammal malignancy + longevity",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 87,
+      "animals": 4930,
+      "cases": 535,
+      "mass_log_odds_per_10x_kg": 0.17363396012845425,
+      "interval_95": [
+        -0.017033865649605878,
+        0.3643017859065144
+      ],
+      "odds_ratio_per_10x": 1.1896200377491,
+      "covariates": [
+        "mass",
+        "life"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 5.9625897715627865,
+      "max_abs_gradient": 1.035438401686406e-11
+    },
+    {
+      "label": "mammal malignancy + order",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 90,
+      "animals": 5110,
+      "cases": 547,
+      "mass_log_odds_per_10x_kg": 0.15112226446875568,
+      "interval_95": [
+        -0.1971421801335119,
+        0.4993867090710232
+      ],
+      "odds_ratio_per_10x": 1.1631388599433257,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": true,
+      "class_fixed_effects": false,
+      "dispersion": 3.785786346826776,
+      "max_abs_gradient": 4.1175535869797386e-08
+    },
+    {
+      "label": "mammal malignancy n>=50",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 35,
+      "animals": 3377,
+      "cases": 388,
+      "mass_log_odds_per_10x_kg": 0.19437128917871122,
+      "interval_95": [
+        -0.02445679422197433,
+        0.41319937257939676
+      ],
+      "odds_ratio_per_10x": 1.214547147463385,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 10.49098982507493,
+      "max_abs_gradient": 2.8206187510093628e-06
+    },
+    {
+      "label": "mammal malignancy beta-binomial",
+      "model": "beta-binomial logit with species percentile bootstrap",
+      "species": 90,
+      "animals": 5110,
+      "cases": 547,
+      "mass_log_odds_per_10x_kg": 0.14968792887846277,
+      "interval_95": [
+        -0.013523636829139919,
+        0.3160280139599639
+      ],
+      "odds_ratio_per_10x": 1.1614717243818102,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 6.113627786944766,
+      "max_abs_gradient": 2.6343629500047427e-08,
+      "concentration": 10.560502583638259,
+      "bootstrap_success": 400,
+      "bootstrap_failed": 0
+    },
+    {
+      "label": "mammal malignancy + gestation",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 87,
+      "animals": 4936,
+      "cases": 534,
+      "mass_log_odds_per_10x_kg": 0.37049771935913284,
+      "interval_95": [
+        0.20775143743570484,
+        0.5332440012825608
+      ],
+      "odds_ratio_per_10x": 1.4484553595573937,
+      "covariates": [
+        "mass",
+        "gestation"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 4.427984737983968,
+      "max_abs_gradient": 2.922551090023262e-12
+    },
+    {
+      "label": "endotherms all",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 169,
+      "animals": 9536,
+      "cases": 762,
+      "mass_log_odds_per_10x_kg": 0.029480125428230555,
+      "interval_95": [
+        -0.1823841609583914,
+        0.24134441181485253
+      ],
+      "odds_ratio_per_10x": 1.0299189660700743,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": true,
+      "dispersion": 6.341030469349163,
+      "max_abs_gradient": 1.02043207217406e-08
+    },
+    {
+      "label": "endotherms published exclusions",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 164,
+      "animals": 8181,
+      "cases": 489,
+      "mass_log_odds_per_10x_kg": 0.16380646203975316,
+      "interval_95": [
+        0.012743808917979133,
+        0.31486911516152716
+      ],
+      "odds_ratio_per_10x": 1.1779863079621746,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": true,
+      "dispersion": 3.6548920179068447,
+      "max_abs_gradient": 1.7820953068792278e-07
+    },
+    {
+      "label": "endotherms + sample size",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 169,
+      "animals": 9536,
+      "cases": 762,
+      "mass_log_odds_per_10x_kg": 0.13741381772988873,
+      "interval_95": [
+        -0.09665887536589313,
+        0.3714865108256706
+      ],
+      "odds_ratio_per_10x": 1.147302824549296,
+      "covariates": [
+        "mass",
+        "sample_size"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": true,
+      "dispersion": 5.536035168389347,
+      "max_abs_gradient": 2.3110446875640456e-08
+    },
+    {
+      "label": "mortality phylogeny",
+      "model": "approximate empirical-logit PGLS REML, sampling variances omitted",
+      "species": 189,
+      "mass_log_odds_per_10x_kg": 0.07755712359709513,
+      "interval_95": [
+        -0.11425568978775236,
+        0.2693699369819426
+      ],
+      "phylogenetic_lambda": 0.5928166008155897,
+      "covariates": [
+        "mass"
+      ],
+      "excluded_missing_tree_taxa": [
+        "Cervus_canadensis",
+        "Gazella_marica"
+      ]
+    },
+    {
+      "label": "mortality phylogeny + longevity",
+      "model": "approximate empirical-logit PGLS REML, sampling variances omitted",
+      "species": 189,
+      "mass_log_odds_per_10x_kg": -0.040902139844758545,
+      "interval_95": [
+        -0.2762442724267713,
+        0.19443999273725418
+      ],
+      "phylogenetic_lambda": 0.5923250160698567,
+      "covariates": [
+        "mass",
+        "life"
+      ],
+      "excluded_missing_tree_taxa": [
+        "Cervus_canadensis",
+        "Gazella_marica"
+      ]
+    },
+    {
+      "label": "malignancy phylogeny",
+      "model": "approximate empirical-logit PGLS REML, sampling variances omitted",
+      "species": 90,
+      "mass_log_odds_per_10x_kg": 0.23149829762289775,
+      "interval_95": [
+        -0.0005873266847748748,
+        0.4635839219305704
+      ],
+      "phylogenetic_lambda": 0.692090414468515,
+      "covariates": [
+        "mass"
+      ],
+      "excluded_missing_tree_taxa": []
+    },
+    {
+      "label": "malignancy phylogeny + longevity",
+      "model": "approximate empirical-logit PGLS REML, sampling variances omitted",
+      "species": 87,
+      "mass_log_odds_per_10x_kg": 0.2872485617828967,
+      "interval_95": [
+        -0.007899575420742266,
+        0.5823966989865357
+      ],
+      "phylogenetic_lambda": 0.6573971884504162,
+      "covariates": [
+        "mass",
+        "life"
+      ],
+      "excluded_missing_tree_taxa": []
+    },
+    {
+      "label": "overlap mort",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 56,
+      "animals": 4843,
+      "cases": 314,
+      "mass_log_odds_per_10x_kg": 0.10162150522390001,
+      "interval_95": [
+        -0.12234126802813311,
+        0.32558427847593313
+      ],
+      "odds_ratio_per_10x": 1.1069644121796727,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 3.3111022789595532,
+      "max_abs_gradient": 2.4133012033189516e-08
+    },
+    {
+      "label": "overlap mal",
+      "model": "binomial logit with species sandwich HC1",
+      "species": 56,
+      "animals": 2990,
+      "cases": 277,
+      "mass_log_odds_per_10x_kg": 0.21315584110200855,
+      "interval_95": [
+        0.03293104899219168,
+        0.3933806332118254
+      ],
+      "odds_ratio_per_10x": 1.2375775016578792,
+      "covariates": [
+        "mass"
+      ],
+      "order_fixed_effects": false,
+      "class_fixed_effects": false,
+      "dispersion": 3.8964263039047475,
+      "max_abs_gradient": 7.043254868221993e-13
+    }
+  ],
+  "mechanism": {
+    "equation": "H = c M (u T)^k / S; P = 1-exp(-H)",
+    "exponent": "1 + k*(b-a) - s",
+    "flat_risk_condition": "a = b + (1-s)/k",
+    "assumptions": [
+      "rare sequential initiation",
+      "same k and target-cell mass scaling",
+      "no competing risks or clonal selection",
+      "toy model; parameters not estimated from cancer data"
+    ],
+    "scenarios": [
+      {
+        "name": "constant rates",
+        "k": 6,
+        "b": 0.2,
+        "a": 0,
+        "s": 0,
+        "hazard_mass_exponent": 2.2,
+        "min_risk": 2.6465364619566848e-08,
+        "max_risk": 1.0
+      },
+      {
+        "name": "lifespan inverse rate",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.2,
+        "s": 0,
+        "hazard_mass_exponent": 1.0,
+        "min_risk": 0.00010535496543362297,
+        "max_risk": 1.0
+      },
+      {
+        "name": "rate compensation",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.3666666666666667,
+        "s": 0,
+        "hazard_mass_exponent": 0.0,
+        "min_risk": 0.09999999999999999,
+        "max_risk": 0.09999999999999999
+      },
+      {
+        "name": "suppression compensation",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.2,
+        "s": 1,
+        "hazard_mass_exponent": 0.0,
+        "min_risk": 0.09999999999999999,
+        "max_risk": 0.09999999999999999
+      }
+    ]
+  },
+  "zero_cases": [
+    {
+      "n": 10,
+      "zero_case_upper_95": 0.2588655508930523
+    },
+    {
+      "n": 20,
+      "zero_case_upper_95": 0.1391083406682652
+    },
+    {
+      "n": 50,
+      "zero_case_upper_95": 0.05815507911697227
+    },
+    {
+      "n": 100,
+      "zero_case_upper_95": 0.029513049607039935
+    },
+    {
+      "n": 500,
+      "zero_case_upper_95": 0.005973551516349559
+    }
+  ],
+  "paired_endpoint_interaction": {
+    "species": 56,
+    "mass_source": "Vincze arithmetic mean adult sex-specific mass for both endpoints",
+    "mortality_slope": 0.10162150529256335,
+    "malignancy_slope": 0.21106921016369873,
+    "difference": 0.10944770487113539,
+    "difference_interval_95": [
+      -0.08661301448059003,
+      0.30550842422286084
+    ],
+    "method": "stacked binomial logit, endpoint*mass interaction, species cluster sandwich, t(55) interval"
+  },
+  "caveats": [
+    "Zoo samples are not population lifetime incidence.",
+    "Mortality and necropsy prevalence are different endpoints and age structures.",
+    "Longevity covariates differ: adult life expectancy versus maximum longevity.",
+    "Species bootstrap assumes independent species; it does not remove phylogenetic dependence.",
+    "PGLS is a transform-based sensitivity only and omits sampling variances.",
+    "No causal molecular mechanism is identified; a flat slope is not proof of equality.",
+    "Many exploratory models are reported; intervals are not multiplicity adjusted."
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3"
+  }
+}

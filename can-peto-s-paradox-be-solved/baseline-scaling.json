@@ -1,0 +1,217 @@
+{
+  "scaling": [
+    {
+      "label": "mortality",
+      "species": 191,
+      "mass_cumulative_hazard_exponent": -0.06063115132811175,
+      "interval_95": [
+        -0.13219606337113787,
+        0.010933760714914385
+      ],
+      "fixed_per_cell_mass_proportional_hazard_exponent": 1,
+      "flat_hazard_exponent": 0,
+      "contains_mass_proportional_hazard": false,
+      "contains_flat_hazard": true,
+      "covariates": [],
+      "class_intercepts": false,
+      "method": "binomial complementary-log-log GLM, species sandwich HC1, t(N-P) interval"
+    },
+    {
+      "label": "mammal malignancy",
+      "species": 90,
+      "mass_cumulative_hazard_exponent": 0.03834058580150991,
+      "interval_95": [
+        -0.02806656556833763,
+        0.10474773717135745
+      ],
+      "fixed_per_cell_mass_proportional_hazard_exponent": 1,
+      "flat_hazard_exponent": 0,
+      "contains_mass_proportional_hazard": false,
+      "contains_flat_hazard": true,
+      "covariates": [],
+      "class_intercepts": false,
+      "method": "binomial complementary-log-log GLM, species sandwich HC1, t(N-P) interval"
+    },
+    {
+      "label": "mammal malignancy + gestation",
+      "species": 87,
+      "mass_cumulative_hazard_exponent": 0.15117804149002093,
+      "interval_95": [
+        0.08251113571012351,
+        0.21984494726991832
+      ],
+      "fixed_per_cell_mass_proportional_hazard_exponent": 1,
+      "flat_hazard_exponent": 0,
+      "contains_mass_proportional_hazard": false,
+      "contains_flat_hazard": false,
+      "covariates": [
+        "gestation"
+      ],
+      "class_intercepts": false,
+      "method": "binomial complementary-log-log GLM, species sandwich HC1, t(N-P) interval"
+    },
+    {
+      "label": "endotherms",
+      "species": 169,
+      "mass_cumulative_hazard_exponent": 0.012687190020051692,
+      "interval_95": [
+        -0.07301292069910964,
+        0.09838730073921303
+      ],
+      "fixed_per_cell_mass_proportional_hazard_exponent": 1,
+      "flat_hazard_exponent": 0,
+      "contains_mass_proportional_hazard": false,
+      "contains_flat_hazard": true,
+      "covariates": [],
+      "class_intercepts": true,
+      "method": "binomial complementary-log-log GLM, species sandwich HC1, t(N-P) interval"
+    },
+    {
+      "label": "endotherms published exclusions",
+      "species": 164,
+      "mass_cumulative_hazard_exponent": 0.067092741451788,
+      "interval_95": [
+        0.004655831454796824,
+        0.12952965144877915
+      ],
+      "fixed_per_cell_mass_proportional_hazard_exponent": 1,
+      "flat_hazard_exponent": 0,
+      "contains_mass_proportional_hazard": false,
+      "contains_flat_hazard": false,
+      "covariates": [],
+      "class_intercepts": true,
+      "method": "binomial complementary-log-log GLM, species sandwich HC1, t(N-P) interval"
+    }
+  ],
+  "competing_risks": {
+    "seed": 823193,
+    "parameters_fitted_to_real_data": false,
+    "prevalence_formula": "lambda/(lambda+mu)",
+    "mortality_formula": "lambda/(lambda+mu) * delta/(delta+mu)",
+    "meaning": "Constructive example: increasing initiation and prevalence can coexist with decreasing cancer mortality when progression and background mortality vary. This proves possibility, not the cause of observed data.",
+    "assumptions": [
+      "constant exponential hazards",
+      "no remission",
+      "complete ascertainment of malignancy at every death",
+      "mass-dependent progression imposed, not estimated",
+      "no age structure, phylogeny or tissue heterogeneity"
+    ],
+    "rows": [
+      {
+        "mass_kg": 0.01,
+        "initiation_rate": 0.0010023744672545444,
+        "background_death_rate": 0.125594321575479,
+        "progression_death_rate": 0.1,
+        "expected_necropsy_prevalence": 0.007917856457455939,
+        "expected_cancer_mortality": 0.0035097764882378894,
+        "simulated_necropsy_prevalence": 0.007864,
+        "simulated_cancer_mortality": 0.003436,
+        "simulated_animals": 250000
+      },
+      {
+        "mass_kg": 0.1,
+        "initiation_rate": 0.0014158915687682758,
+        "background_death_rate": 0.07924465962305569,
+        "progression_death_rate": 0.01,
+        "expected_necropsy_prevalence": 0.01755370559520545,
+        "expected_cancer_mortality": 0.001966919440260892,
+        "simulated_necropsy_prevalence": 0.01774,
+        "simulated_cancer_mortality": 0.001976,
+        "simulated_animals": 250000
+      },
+      {
+        "mass_kg": 1,
+        "initiation_rate": 0.002,
+        "background_death_rate": 0.05,
+        "progression_death_rate": 0.001,
+        "expected_necropsy_prevalence": 0.03846153846153846,
+        "expected_cancer_mortality": 0.0007541478129713422,
+        "simulated_necropsy_prevalence": 0.03866,
+        "simulated_cancer_mortality": 0.000816,
+        "simulated_animals": 250000
+      },
+      {
+        "mass_kg": 10,
+        "initiation_rate": 0.002825075089245509,
+        "background_death_rate": 0.031547867224009665,
+        "progression_death_rate": 0.0001,
+        "expected_necropsy_prevalence": 0.08218892242332365,
+        "expected_cancer_mortality": 0.0002596981396615915,
+        "simulated_necropsy_prevalence": 0.081808,
+        "simulated_cancer_mortality": 0.000284,
+        "simulated_animals": 250000
+      },
+      {
+        "mass_kg": 1000,
+        "initiation_rate": 0.005636765862528908,
+        "background_death_rate": 0.0125594321575479,
+        "progression_death_rate": 1e-06,
+        "expected_necropsy_prevalence": 0.30977712246863726,
+        "expected_cancer_mortality": 2.4662935047380824e-05,
+        "simulated_necropsy_prevalence": 0.31058,
+        "simulated_cancer_mortality": 4e-05,
+        "simulated_animals": 250000
+      }
+    ]
+  },
+  "mechanistic_compensation": {
+    "equation": "H = c M (u T)^k / S; P = 1-exp(-H)",
+    "exponent": "1 + k*(b-a) - s",
+    "flat_risk_condition": "a = b + (1-s)/k",
+    "assumptions": [
+      "rare sequential initiation",
+      "same k and target-cell mass scaling",
+      "no competing risks or clonal selection",
+      "toy model; parameters not estimated from cancer data"
+    ],
+    "scenarios": [
+      {
+        "name": "constant rates",
+        "k": 6,
+        "b": 0.2,
+        "a": 0,
+        "s": 0,
+        "hazard_mass_exponent": 2.2,
+        "min_risk": 2.6465364619566848e-08,
+        "max_risk": 1.0
+      },
+      {
+        "name": "lifespan inverse rate",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.2,
+        "s": 0,
+        "hazard_mass_exponent": 1.0,
+        "min_risk": 0.00010535496543362297,
+        "max_risk": 1.0
+      },
+      {
+        "name": "rate compensation",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.3666666666666667,
+        "s": 0,
+        "hazard_mass_exponent": 0.0,
+        "min_risk": 0.09999999999999999,
+        "max_risk": 0.09999999999999999
+      },
+      {
+        "name": "suppression compensation",
+        "k": 6,
+        "b": 0.2,
+        "a": 0.2,
+        "s": 1,
+        "hazard_mass_exponent": 0.0,
+        "min_risk": 0.09999999999999999,
+        "max_risk": 0.09999999999999999
+      }
+    ]
+  },
+  "interpretation": "A positive size association is compatible with strong compensation relative to mass-proportional cumulative hazard. Neither exact-zero nor exponent-one hypotheses identify the biological mechanism.",
+  "cautions": [
+    "The mass-proportional null assumes target cells proportional to mass and identical cell-level exposure, progression and detection.",
+    "Necropsy prevalence and mortality are not a common lifetime initiation probability.",
+    "Robust species intervals do not control phylogeny or age/ascertainment confounding.",
+    "These counterexamples demonstrate non-identifiability; neither model has been validated as an account of the real data."
+  ]
+}

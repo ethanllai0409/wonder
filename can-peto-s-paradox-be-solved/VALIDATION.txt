@@ -1,0 +1,13 @@
+test_beta_binomial_against_scipy_distribution (__main__.ScientificChecks.test_beta_binomial_against_scipy_distribution) ... ok
+test_binomial_limit_at_one_trial (__main__.ScientificChecks.test_binomial_limit_at_one_trial) ... ok
+test_cloglog_independent_optimizer (__main__.ScientificChecks.test_cloglog_independent_optimizer) ... ok
+test_logistic_against_statsmodels (__main__.ScientificChecks.test_logistic_against_statsmodels) ... ok
+test_mass_conversion_and_counts (__main__.ScientificChecks.test_mass_conversion_and_counts) ... ok
+test_mechanistic_compensation (__main__.ScientificChecks.test_mechanistic_compensation) ... ok
+test_phylogeny_covariance_is_valid (__main__.ScientificChecks.test_phylogeny_covariance_is_valid) ... ok
+test_zero_case_bound_exact_coverage (__main__.ScientificChecks.test_zero_case_bound_exact_coverage) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.896s
+
+OK
