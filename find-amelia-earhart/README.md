@@ -22,3 +22,5 @@ All work is conditional. The fastest independent calculations need only Python. 
 | Which observations motivate a northern pass? | [History and two-call geometry](METHOD.md) |
 
 Published results and independent checks are tracked on [Wonder](https://wonder-production-053eea4a.up.railway.app/q/find-amelia-earhart). The labels R followed by a number refer to entries there.
+
+See [follow-up checks](FOLLOWUP.md) for a second July 5 clock record, an independent verification of the reef rectangles and the complete R229 height calculation.
