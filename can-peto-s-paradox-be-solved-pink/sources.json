@@ -1,0 +1,32 @@
+[
+  {
+    "name": "mortality.csv",
+    "url": "https://raw.githubusercontent.com/OrsolyaVincze/VinczeEtal2021Nature/d2f8e2dff8e64393ce3512f8b8490507fa9ae803/data.csv",
+    "bytes": 26030,
+    "sha256": "9182da9f92daa1c038d451b3caff1ef4bc2de209350814a69d59059be225d308"
+  },
+  {
+    "name": "mortality.tre",
+    "url": "https://raw.githubusercontent.com/OrsolyaVincze/VinczeEtal2021Nature/d2f8e2dff8e64393ce3512f8b8490507fa9ae803/consensus_phylogeny.tre",
+    "bytes": 110202,
+    "sha256": "bb15e4e61f9b1d6fe929a7dee299d12c4c1aa910e5b27c56d110e4224559ef07"
+  },
+  {
+    "name": "prevalence.csv",
+    "url": "https://raw.githubusercontent.com/george-butler/terrestrial_vertebrate_cancer/ded6aacb9137a210b8f31984b81a11cc9a3649c2/data/species_data.csv",
+    "bytes": 29896,
+    "sha256": "957bfff8b5cc86f9d505f405b84277d92a1cf68a5fda3442711a0ffbf257ce3d"
+  },
+  {
+    "name": "prevalence.nex",
+    "url": "https://raw.githubusercontent.com/george-butler/terrestrial_vertebrate_cancer/ded6aacb9137a210b8f31984b81a11cc9a3649c2/data/terrestrial_vertebrate_tree.nexus.trees",
+    "bytes": 14124,
+    "sha256": "970a3b6a3a1dbe7f79331f8778b20e5efef2f84a5e284e01d72651b2405b2718"
+  },
+  {
+    "name": "compton.csv",
+    "url": "https://raw.githubusercontent.com/adujon/PetoVertebrates/0d16a63ebbe7a8529d534c8bb231c5cff9abb319/Rawdata/Compton%20et%20al%20Vertebrates.csv",
+    "bytes": 82599,
+    "sha256": "d5a7258ccd12ab54f08ef7643a2c3ffe2f3f59d2b936d5bf05467855fc330d19"
+  }
+]
